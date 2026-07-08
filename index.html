@@ -638,12 +638,18 @@ onmessage = async function(e) {
 
         const solve = (remaining, occupied, prismAdj, currentPlacements, domains) => {
             if (solutions.length >= requestedMax) return;
-            if (remaining.length === 0) {
-                const sol = new Array(n);
-                for(let r of currentPlacements) sol[r.id] = r.mask;
-                solutions.push(sol);
-                return;
-            }
+			if (remaining.length === 0) {
+				for (const r of currentPlacements) {
+					const targetId = shapeData[r.id].adjTo;
+					if (targetId === -1) continue;
+					const target = currentPlacements.find(cp => cp.id === targetId);
+					if (!target || (r.mask & target.adj) === 0n) return;
+				}
+				const sol = new Array(n);
+				for (let r of currentPlacements) sol[r.id] = r.mask;
+				solutions.push(sol);
+				return;
+			}
 
             let requiredArea = 0;
             for(let id of remaining) requiredArea += shapeSizes[id];
