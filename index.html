@@ -25,6 +25,8 @@
     --fg-secondary: #64748b;
     --fg-badge: #334155;
 
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
     --danger: #ef4444;
     --danger-hover: #dc2626;
     
@@ -37,15 +39,15 @@
     --hex-empty: #ffffff;
     --hex-fill: #7895B2;
 
-	--overlay-bg: rgba(0, 0, 0, 0.35);   
-	--kbd-bg: rgba(148, 163, 184, 0.15); 
-	--badge-bg: rgba(148, 163, 184, 0.2);
+    --overlay-bg: rgba(0, 0, 0, 0.35);   
+    --kbd-bg: rgba(148, 163, 184, 0.15); 
+    --badge-bg: rgba(148, 163, 184, 0.2);
 
     --panel-w: 400px; 
     --radius: 8px;
     --radius-sm: 6px;
-	--shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
   }
 
   [data-theme="dark"] {
@@ -59,24 +61,27 @@
     --fg-secondary: #aaaaaa;
     --fg-badge: #e0e0e0;
 
+    --primary: #e9bb38;
+    --primary-hover: #d4a62a;
+
     --border: #333333;
     --border-input: #444444;
     --border-hover: #666666;
-	
-	--danger: #ef4444;
+    
+    --danger: #ef4444;
     --danger-hover: #dc2626;
     
     --stroke: #a67c52;
     
     --hex-empty: #2a2a2a;
     --hex-fill: #e9bb38;
-	
-	--overlay-bg: rgba(0, 0, 0, 0.35);
-	--kbd-bg: rgba(148, 163, 184, 0.15);
-	--badge-bg: rgba(148, 163, 184, 0.2);
+    
+    --overlay-bg: rgba(0, 0, 0, 0.35);
+    --kbd-bg: rgba(148, 163, 184, 0.15);
+    --badge-bg: rgba(148, 163, 184, 0.2);
 
-	--shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
-	--shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+    --shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+    --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
   }
 
   [data-theme="github"] {
@@ -89,6 +94,9 @@
     --fg-primary: #e6edf3;
     --fg-secondary: #9198a1;
     --fg-badge: #e6edf3;
+
+    --primary: #58a6ff;
+    --primary-hover: #388bfd;
 
     --border: #30363d;
     --border-input: #262c36;
@@ -110,7 +118,7 @@
     --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.3);
   }
   
-[data-theme="pastel"] {
+  [data-theme="pastel"] {
     --bg-body: #262c25;
     --bg-panel: #343c32;
     --bg-input: #262c25;
@@ -120,6 +128,9 @@
     --fg-primary: #F1F3E0;
     --fg-secondary: #A1BC98;
     --fg-badge: #F1F3E0;
+
+    --primary: #A1BC98;
+    --primary-hover: #8aa881;
 
     --border: #525e4f;
     --border-input: #525e4f;
@@ -152,6 +163,9 @@
     --fg-secondary: #948979;
     --fg-badge: #DFD0B8;
 
+    --primary: #DFD0B8;
+    --primary-hover: #c9b99e;
+
     --border: #4a5059;
     --border-input: #4a5059;
     --border-hover: #948979;
@@ -180,7 +194,6 @@
     transition: background 0.2s, color 0.2s;
   }
   
-  /* Form Elements */
   button {
     display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     padding: 8px 14px; border: 1px solid var(--border-input); border-radius: var(--radius); 
@@ -190,6 +203,8 @@
   }
   button:hover:not(:disabled) { border-color: var(--border-hover); background: var(--bg-hover); }
   button:disabled { opacity: 0.5; cursor: not-allowed; box-shadow: none; }
+  .btn-primary { border-color: var(--primary); }
+  .btn-primary:hover:not(:disabled) { border-color: var(--primary-hover); }
   
   #btnCancel { display: none; color: white; border-color: var(--danger); background: var(--danger); }
   #btnCancel:hover { background: var(--danger-hover); border-color: var(--danger-hover); }
@@ -203,7 +218,7 @@
     transition: border-color 0.15s; outline: none;
     -moz-appearance: textfield;
     padding: 8px;
-	text-align: center;
+    text-align: center;
   }
   input[type="number"]::-webkit-outer-spin-button,
   input[type="number"]::-webkit-inner-spin-button {
@@ -212,7 +227,6 @@
   }
   input[type="number"]:focus { border-color: var(--border-hover); }
 
-  /* Layout */
   header {
     padding: 12px 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
     border-bottom: 1px solid var(--border); background: var(--bg-panel); box-shadow: var(--shadow-sm);
@@ -220,17 +234,22 @@
   }
   main { display: grid; grid-template-columns: 1fr var(--panel-w); min-height: 0; }
  
-  #boardWrap {
-    position: relative; display: grid; place-items: start center; min-width: 0; min-height: 0; 
-    overflow: auto; padding: 20px; 
+  #boardArea {
+    position: relative; min-width: 0; min-height: 0; overflow: hidden;
+    display: flex; flex-direction: column;
   }
+  #boardWrap {
+    flex: 1 1 auto; width: 100%; min-width: 0; min-height: 0;
+    overflow: auto; padding: 20px;
+  }
+  #boardWrap.panning { cursor: grabbing; user-select: none; }
   #boardWrap::-webkit-scrollbar, #shapeList::-webkit-scrollbar, #codeArea::-webkit-scrollbar { width: 8px; height: 8px; }
   #boardWrap::-webkit-scrollbar-track, #shapeList::-webkit-scrollbar-track, #codeArea::-webkit-scrollbar-track { background: transparent; }
   #boardWrap::-webkit-scrollbar-thumb, #shapeList::-webkit-scrollbar-thumb, #codeArea::-webkit-scrollbar-thumb { background: var(--border-input); border-radius: 4px; }
 
   #board { 
     background: var(--bg-panel); border: 1px solid var(--border); border-radius: 12px; 
-    max-width: 100%; height: auto; display: block; touch-action: manipulation; box-shadow: var(--shadow);
+    margin: 0 auto; display: block; touch-action: none; box-shadow: var(--shadow);
   }
   
   #overlayMessage {
@@ -238,6 +257,16 @@
     font-size: 18px; font-weight: 500; color: var(--danger); background: var(--overlay-bg);
     pointer-events: auto; z-index: 100; backdrop-filter: blur(2px);
   }
+
+  .zoomControls {
+    position: absolute; right: 16px; bottom: 16px; z-index: 50;
+    display: flex; align-items: center; gap: 4px; padding: 4px;
+    background: var(--bg-panel); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .zoomControls button { padding: 4px 8px; height: 30px; font-size: 12px; }
+  .zoomControls .icon-btn { padding: 4px; width: 30px; }
+  #btnZoomReset { min-width: 52px; font-variant-numeric: tabular-nums; }
   
   aside {
     border-left: 1px solid var(--border); background: var(--bg-panel); min-width: 0;
@@ -291,7 +320,6 @@
   .adjWrap { display: flex; align-items: center; gap: 8px; margin-left: auto; }
   .adjRow input[type="number"] { width: 54px; padding:4px 6px; }
 
-  /* Modal */
   #codeModal {
     position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 999;
     display: none; align-items: center; justify-content: center; backdrop-filter: blur(2px);
@@ -313,7 +341,6 @@
 
   .divider { width: 1px; height: 24px; background: var(--border); margin: 0 4px; }
 
-  /* Responsive */
   @media (max-width: 1080px) {
     body { height: auto; display: block; overflow-x: hidden; }
     main { grid-template-columns: 1fr; }
@@ -346,7 +373,7 @@
       <input type="checkbox" id="disableRotation">
       <span class="hint">No Rotation</span>
     </label>
-	
+    
     <label class="check" title="Force JS Worker instead of WASM">
       <input type="checkbox" id="chkLegacy">
       <span class="hint">Legacy</span>
@@ -355,9 +382,9 @@
     <div class="divider"></div>
 
     <div class="sizeControls">
-      <input id="inpW" type="number" min="1" max="50" value="7" aria-label="Width">
+      <input id="inpW" type="number" min="1" max="64" value="7" aria-label="Width">
       <span class="xsep">×</span>
-      <input id="inpH" type="number" min="1" max="50" value="6" aria-label="Height">
+      <input id="inpH" type="number" min="1" max="64" value="6" aria-label="Height">
     </div>
 
     <button id="btnTheme" class="btn-ghost icon-btn" title="Toggle Theme" aria-label="Toggle Theme">
@@ -382,9 +409,22 @@
   </header>
 
   <main>
-    <div id="boardWrap">
-      <canvas id="board" width="900" height="560"></canvas>
+    <div id="boardArea">
+      <div id="boardWrap">
+        <canvas id="board" width="900" height="560"></canvas>
+      </div>
       <div id="overlayMessage">No placement available</div>
+      <div class="zoomControls" aria-label="Grid zoom controls">
+        <button id="btnZoomOut" class="btn-ghost icon-btn" title="Zoom out (Wheel / -)" aria-label="Zoom out">
+          <span class="material-symbols-outlined">remove</span>
+        </button>
+        <button id="btnZoomReset" class="btn-ghost" title="Fit grid to view (0)" aria-label="Fit grid to view">
+          <span id="zoomLabel">100%</span>
+        </button>
+        <button id="btnZoomIn" class="btn-ghost icon-btn" title="Zoom in (Wheel / +)" aria-label="Zoom in">
+          <span class="material-symbols-outlined">add</span>
+        </button>
+      </div>
     </div>
     <aside>
       <div class="sideHeader">
@@ -418,34 +458,67 @@
 
 <script>
 const workerScript = `
+let cachedExports = null;
+
+function readSolutionsFromWasm(exports, shapeCount) {
+  const ptr = exports.get_buffer_ptr();
+  const dv = new DataView(exports.memory.buffer, ptr);
+  let outOff = 0;
+  const nSols = dv.getUint8(outOff++);
+  const solutions = [];
+  for (let s = 0; s < nSols; s++) {
+    const shapeCells = [];
+    for (let m = 0; m < shapeCount; m++) {
+      const nCells = dv.getUint8(outOff++);
+      const cells = new Uint16Array(nCells);
+      for (let c = 0; c < nCells; c++) {
+        cells[c] = dv.getUint16(outOff, true);
+        outOff += 2;
+      }
+      shapeCells.push(cells);
+    }
+    solutions.push(shapeCells);
+  }
+  return solutions;
+}
+
+function maskToCellArray(mask) {
+  const arr = [];
+  let offset = 0, m = mask;
+  while (m > 0n) {
+    let chunk = Number(m & 0xFFFFFFFFn) | 0;
+    while (chunk !== 0) {
+      const lsb = chunk & -chunk;
+      arr.push(offset + (31 - Math.clz32(lsb)));
+      chunk ^= lsb;
+    }
+    m >>= 32n;
+    offset += 32;
+  }
+  return new Uint16Array(arr);
+}
+
+// --- JS Fallback helpers ---
 const toKey = (x,y) => \`\${x},\${y}\`;
 const fromKey = k => k.split(',').map(Number);
 const cmpCoord = (a,b) => a[0] - b[0] || a[1] - b[1];
 const cloneCells = cells => cells.map(([x,y]) => [x,y]);
-function canonicalKey(cells) { const arr = cells.map(([x,y]) => \`\${x},\${y}\`); arr.sort(); return arr.join(';'); }
 
 function oddq_to_axial([col,row]) {
   const parity = (col % 2 === 0) ? 0 : 1;
-  const q = col;
-  const r = row - Math.floor((col + parity)/2);
-  return [q, r];
+  return [col, row - Math.floor((col + parity)/2)];
 }
 function axial_to_oddq([q,r]) {
   const parity = (q % 2 === 0) ? 0 : 1;
-  const col = q;
-  const row = r + Math.floor((q + parity)/2);
-  return [col, row];
+  return [q, r + Math.floor((q + parity)/2)];
 }
-function axial_to_cube([x,y]) { return [x, y, -x - y]; }
-function cube_to_axial(x,y,z) { return [x,y]; }
-function oddq_to_cube(coord) { return axial_to_cube(oddq_to_axial(coord)); }
-function cube_to_oddq(x,y,z) { return axial_to_oddq(cube_to_axial(x,y,z)); }
+function oddq_to_cube(coord) { const [x,y] = oddq_to_axial(coord); return [x, y, -x - y]; }
+function cube_to_oddq(x,y,z) { return axial_to_oddq([x,y]); }
 function _cube_rotate_steps(x,y,z,steps) {
   let s = ((steps % 6) + 6) % 6;
   for (let i=0;i<s;i++) [x,y,z] = [-z, -x, -y];
   return [x,y,z];
 }
-
 function get_pivot(cells) {
   return cells.reduce((best, cur) => {
     if (!best) return cur;
@@ -454,7 +527,6 @@ function get_pivot(cells) {
     return best;
   }, null);
 }
-
 function rotate_cells_about_pivot_oddq(cells, times) {
   if (!cells || !cells.length) return [];
   let s = ((times % 6) + 6) % 6;
@@ -472,276 +544,400 @@ function rotate_cells_about_pivot_oddq(cells, times) {
   }
   return Array.from(out, fromKey).sort(cmpCoord);
 }
-
 function offsetsFromPivotAxial(cells) {
-  const pivot = get_pivot(cells);
-  const [pq, pr] = oddq_to_axial(pivot);
-  const offs = [];
-  for (const c of cells) {
-    const [q, r] = oddq_to_axial(c);
-    offs.push([q - pq, r - pr]);
-  }
-  offs.sort((a,b) => a[0] - b[0] || a[1] - b[1]);
-  return offs;
+  const axials = cells.map(oddq_to_axial);
+  axials.sort((a,b) => a[0] - b[0] || a[1] - b[1]);
+  const [pq, pr] = axials[0];
+  return axials.map(([q, r]) => [q - pq, r - pr]);
 }
 function offsetsKey(offs) { return offs.map(([dq,dr]) => dq + "," + dr).join(";"); }
 
-onmessage = async function(e) {
-    if (e.data.type === 'solve') {
-        const { useLegacy, wasmModule, shapes, maxSols, disableRotation, W, H, totalCells, neighborLookup, requestedMax, n } = e.data;
-        let solutions = [];
-        
-        if (wasmModule && !useLegacy) {
-            try {
-                const wasmInstance = await WebAssembly.instantiate(wasmModule);
-                const exports = wasmInstance.exports || wasmInstance;
-                
-                if (!exports.check_supported || exports.check_supported(W, H) === 1) {
-                    const ptr = exports.get_buffer_ptr();
-                    const mem = exports.memory.buffer;
-                    const buf = new Uint8Array(mem, ptr, 65536);
-                    let offset = 0;
-                    
-                    for (let i = 0; i < shapes.length; i++) {
-                        const shape = shapes[i];
-                        const cells = shape.cells;
-                        buf[offset++] = shape.prism ? 1 : 0;
-                        const adjTo = (Number.isInteger(shape.adjacentTo) && shape.adjacentTo >= 0 && shape.adjacentTo < shapes.length) ? shape.adjacentTo : -1;
-                        buf[offset++] = adjTo & 0xFF;
-                        buf[offset++] = shape.noEdge ? 1 : 0;
-                        buf[offset++] = cells.length;
-                        for (const [col, row] of cells) {
-                            buf[offset++] = col;
-                            buf[offset++] = row;
-                        }
-                    }
-
-                    exports.run_solver(W, H, shapes.length, maxSols, disableRotation ? 1 : 0);
-
-                    const dv = new DataView(exports.memory.buffer, ptr);
-                    let outOff = 0;
-                    const nSols = dv.getUint8(outOff++);
-                    for (let s = 0; s < nSols; s++) {
-                        const masks = [];
-                        for (let m = 0; m < shapes.length; m++) {
-                            const w0 = dv.getBigUint64(outOff, true); outOff += 8;
-                            const w1 = dv.getBigUint64(outOff, true); outOff += 8;
-                            const w2 = dv.getBigUint64(outOff, true); outOff += 8;
-                            const w3 = dv.getBigUint64(outOff, true); outOff += 8;
-                            masks.push((w3 << 192n) | (w2 << 128n) | (w1 << 64n) | w0);
-                        }
-                        solutions.push(masks);
-                    }
-                    postMessage({ type: 'solutions', solutions });
-                    return;
-                }
-            } catch(err) {
-                console.warn('WASM solver error, falling back to JS worker:', err);
-            }
-        }
-
-        const getAdjMask = (m) => {
-            let adjM = 0n, temp = m;
-            while (temp > 0n) {
-                const lsb = temp & -temp;
-                const bitIdx = lsb.toString(2).length - 1; 
-                adjM |= neighborLookup[bitIdx];
-                temp ^= lsb;
-            }
-            return adjM;
-        };
-
-        const forbiddenMask = (() => {
-            let m = 0n;
-            for (let i = 0; i < totalCells; i++) {
-                const x = i % W, y = Math.floor(i / W);
-                if (x === W - 1 || y === 0) m |= (1n << BigInt(i));
-            }
-            return m;
-        })();
-
-        let shapeData = shapes.map((shape, idx) => {
-            const rotations = () => {
-                const res = [];
-                const seen = new Set();
-                for (let i=0;i<6;i++) {
-                    const rot = rotate_cells_about_pivot_oddq(shape.cells, i);
-                    const key = canonicalKey(rot);
-                    if (!seen.has(key)) { seen.add(key); res.push(rot); }
-                }
-                return res;
-            };
-
-            const orientations = disableRotation ? [shape.cells] : rotations();
-            const placements = [];
-            const seen = new Set();
-            for (const rot of orientations) {
-                const offs = offsetsFromPivotAxial(rot);
-                const key = offsetsKey(offs);
-                if (seen.has(key)) continue;
-                seen.add(key);
-                for (let py = 0; py < H; py++) {
-                    for (let px = 0; px < W; px++) {
-                        const [pq, pr] = oddq_to_axial([px, py]);
-                        let m = 0n, ok = true;
-                        for (const [dq, dr] of offs) {
-                            const [cx, cy] = axial_to_oddq([pq + dq, pr + dr]);
-                            if (cx >= 0 && cx < W && cy >= 0 && cy < H) m |= (1n << BigInt(cy * W + cx));
-                            else { ok = false; break; }
-                        }
-                        if (ok && (!shape.noEdge || (m & forbiddenMask) === 0n)) {
-                            placements.push({ mask: m, adj: getAdjMask(m) });
-                        }
-                    }
-                }
-            }
-            return { 
-                id: idx, 
-                placements, 
-                prism: !!shape.prism, 
-                adjTo: (Number.isInteger(shape.adjacentTo) && shape.adjacentTo >= 0 && shape.adjacentTo < shapes.length) ? shape.adjacentTo : -1
-            };
-        });
-
-        const shapeSizes = shapeData.map(s => {
-            if (!s.placements.length) return 0;
-            let count = 0, m = s.placements[0].mask;
-            while(m > 0n) { m &= (m - 1n); count++; }
-            return count;
-        });
-
-        function countBits(n) {
-            let count = 0;
-            while (n > 0n) { n &= (n - 1n); count++; }
-            return count;
-        }
-
-        function getIslandMask(occupied, startBit) {
-            let island = (1n << BigInt(startBit));
-            let lastIsland = 0n;
-            const fullMask = (1n << BigInt(totalCells)) - 1n;
-            const empty = fullMask & ~occupied;
-            while (island !== lastIsland) {
-                lastIsland = island;
-                let spread = island;
-                let temp = island;
-                while(temp > 0n) {
-                    const lsb = temp & -temp;
-                    const idx = (lsb.toString(2).length - 1);
-                    spread |= neighborLookup[idx];
-                    temp ^= lsb;
-                }
-                island = spread & empty;
-            }
-            return island;
-        }
-
-        const solve = (remaining, occupied, prismAdj, currentPlacements, domains) => {
-            if (solutions.length >= requestedMax) return;
-			if (remaining.length === 0) {
-				for (const r of currentPlacements) {
-					const targetId = shapeData[r.id].adjTo;
-					if (targetId === -1) continue;
-					const target = currentPlacements.find(cp => cp.id === targetId);
-					if (!target || (r.mask & target.adj) === 0n) return;
-				}
-				const sol = new Array(n);
-				for (let r of currentPlacements) sol[r.id] = r.mask;
-				solutions.push(sol);
-				return;
-			}
-
-            let requiredArea = 0;
-            for(let id of remaining) requiredArea += shapeSizes[id];
-            if (totalCells - countBits(occupied) < requiredArea) return;
-
-            if (remaining.length > 0) {
-                const fullMask = (1n << BigInt(totalCells)) - 1n;
-                let unvisited = fullMask & ~occupied;
-                const minShapeSize = Math.min(...remaining.map(id => shapeSizes[id]));
-                while (unvisited > 0n) {
-                    const startBit = (unvisited & -unvisited).toString(2).length - 1;
-                    const island = getIslandMask(occupied, startBit);
-                    if (countBits(island) < minShapeSize) return;
-                    unvisited ^= island;
-                }
-            }
-
-            let bestIdx = -1;
-            let minSize = Infinity;
-            for (let i = 0; i < remaining.length; i++) {
-                const sIdx = remaining[i];
-                const size = domains[sIdx].length;
-                if (size === 0) return;
-                if (size < minSize) { minSize = size; bestIdx = i; if (size === 1) break; }
-            }
-
-            const shapeId = remaining[bestIdx];
-            const nextRemaining = remaining.slice();
-            nextRemaining.splice(bestIdx, 1);
-            const candidates = domains[shapeId];
-            const targetId = shapeData[shapeId].adjTo;
-
-            for (let i = 0; i < candidates.length; i++) {
-                const p = candidates[i];
-                if ((p.mask & occupied) !== 0n) continue;
-                
-                if (targetId !== -1) {
-                    const placedTarget = currentPlacements.find(cp => cp.id === targetId);
-                    if (placedTarget && (p.mask & placedTarget.adj) === 0n) continue;
-                }
-                
-                if (shapeData[shapeId].prism && prismAdj !== 0n && (p.mask & prismAdj) === 0n) continue;
-
-                const newOccupied = occupied | p.mask;
-                const newPrismAdj = shapeData[shapeId].prism ? (prismAdj | p.adj) : prismAdj;
-                const newDomains = [];
-                let possible = true;
-
-                for (let j = 0; j < n; j++) {
-                    if (j === shapeId || !remaining.includes(j)) { newDomains[j] = null; continue; }
-                    const d = domains[j];
-                    const filtered = [];
-                    const mustTouchId = shapeData[j].adjTo;
-                    for (let k = 0; k < d.length; k++) {
-                        const cand = d[k];
-                        if ((cand.mask & newOccupied) !== 0n) continue;
-                        if (mustTouchId === shapeId && (cand.mask & p.adj) === 0n) continue;
-                        filtered.push(cand);
-                    }
-                    if (filtered.length === 0) { possible = false; break; }
-                    newDomains[j] = filtered;
-                }
-
-                if (possible) {
-                    currentPlacements.push({ id: shapeId, mask: p.mask, adj: p.adj });
-                    solve(nextRemaining, newOccupied, newPrismAdj, currentPlacements, newDomains);
-                    currentPlacements.pop();
-                    if (solutions.length >= requestedMax) return;
-                }
-            }
-        };
-
-        const initialDomains = shapeData.map(s => s.placements.filter(p => (p.mask & 0n) === 0n));
-        solve(Array.from({length: n}, (_, i) => i), 0n, 0n, [], initialDomains);
-        postMessage({ type: 'solutions', solutions });
+function popcnt32(v) {
+  v = v - ((v >>> 1) & 0x55555555);
+  v = (v & 0x33333333) + ((v >>> 2) & 0x33333333);
+  return (((v + (v >>> 4)) & 0x0F0F0F0F) * 0x01010101) >>> 24;
+}
+function countBits(m) {
+  let c = 0;
+  while (m > 0n) {
+    c += popcnt32(Number(m & 0xFFFFFFFFn));
+    m >>= 32n;
+  }
+  return c;
+}
+function firstBitIndex(m) {
+  let offset = 0;
+  while (m > 0n) {
+    const chunk = Number(m & 0xFFFFFFFFn) | 0;
+    if (chunk !== 0) return offset + (31 - Math.clz32(chunk & -chunk));
+    m >>= 32n;
+    offset += 32;
+  }
+  return -1;
+}
+function spreadNeighbors(mask, neighborLookup) {
+  let out = 0n, offset = 0, m = mask;
+  while (m > 0n) {
+    let chunk = Number(m & 0xFFFFFFFFn) | 0;
+    while (chunk !== 0) {
+      const lsb = chunk & -chunk;
+      out |= neighborLookup[offset + (31 - Math.clz32(lsb))];
+      chunk ^= lsb;
     }
+    m >>= 32n;
+    offset += 32;
+  }
+  return out;
+}
+function floodFill(allowed, startBit, neighborLookup) {
+  let visited = 1n << BigInt(startBit);
+  let frontier = visited;
+  while (frontier > 0n) {
+    const next = spreadNeighbors(frontier, neighborLookup);
+    frontier = (next & allowed) & ~visited;
+    visited |= frontier;
+  }
+  return visited;
+}
+
+function solveLegacyJS({ shapes, disableRotation, W, H, totalCells, neighborLookup, requestedMax, n }) {
+  const solutions = [];
+  const fullMask = (1n << BigInt(totalCells)) - 1n;
+
+  const forbiddenMask = (() => {
+    let m = 0n;
+    for (let i = 0; i < totalCells; i++) {
+      const x = i % W, y = Math.floor(i / W);
+      if (x === W - 1 || y === 0) m |= (1n << BigInt(i));
+    }
+    return m;
+  })();
+
+  const adjPeers = Array.from({ length: n }, () => new Set());
+  for (let i = 0; i < n; i++) {
+    const t = shapes[i].adjacentTo;
+    if (Number.isInteger(t) && t >= 0 && t < n && t !== i) {
+      adjPeers[i].add(t);
+      adjPeers[t].add(i);
+    }
+  }
+
+  let totalPrisms = 0, totalPrismArea = 0, totalReq = 0;
+  const shapeData = shapes.map((shape, idx) => {
+    const orientations = [];
+    const seenRot = new Set();
+    const rotCount = disableRotation ? 1 : 6;
+    for (let r = 0; r < rotCount; r++) {
+      const rot = rotate_cells_about_pivot_oddq(shape.cells, r);
+      const offs = offsetsFromPivotAxial(rot);
+      const key = offsetsKey(offs);
+      if (!seenRot.has(key)) { seenRot.add(key); orientations.push({ key, offs }); }
+    }
+    orientations.sort((a, b) => a.key < b.key ? -1 : (a.key > b.key ? 1 : 0));
+
+    const placements = [];
+    let pid = 0;
+    for (const { offs } of orientations) {
+      for (let py = 0; py < H; py++) {
+        for (let px = 0; px < W; px++) {
+          const [pq, pr] = oddq_to_axial([px, py]);
+          let m = 0n, ok = true;
+          for (const [dq, dr] of offs) {
+            const [cx, cy] = axial_to_oddq([pq + dq, pr + dr]);
+            if (cx >= 0 && cx < W && cy >= 0 && cy < H) m |= (1n << BigInt(cy * W + cx));
+            else { ok = false; break; }
+          }
+          if (ok && (!shape.noEdge || (m & forbiddenMask) === 0n)) {
+            placements.push({ pid: pid++, mask: m, adj: spreadNeighbors(m, neighborLookup) });
+          }
+        }
+      }
+    }
+
+    const size = shape.cells.length;
+    const prism = !!shape.prism;
+    totalReq += size;
+    if (prism) { totalPrisms++; totalPrismArea += size; }
+    return { id: idx, size, placements, prism, peers: adjPeers[idx], symGroup: -1, symRank: 0 };
+  });
+
+  let nextGroup = 0;
+  for (let i = 0; i < n; i++) {
+    if (shapeData[i].symGroup !== -1 || shapeData[i].peers.size > 0) continue;
+    const members = [i];
+    for (let j = i + 1; j < n; j++) {
+      if (shapeData[j].symGroup !== -1 || shapeData[j].peers.size > 0) continue;
+      if (shapeData[j].prism !== shapeData[i].prism
+        || shapeData[j].size !== shapeData[i].size
+        || shapeData[j].placements.length !== shapeData[i].placements.length) continue;
+      let same = true;
+      for (let k = 0; k < shapeData[i].placements.length; k++) {
+        if (shapeData[i].placements[k].mask !== shapeData[j].placements[k].mask) { same = false; break; }
+      }
+      if (same) members.push(j);
+    }
+    if (members.length > 1) {
+      const pc = shapeData[i].placements.length;
+      if (pc < members.length) return [];
+      for (let r = 0; r < members.length; r++) {
+        const sd = shapeData[members[r]];
+        sd.symGroup = nextGroup;
+        sd.symRank = r;
+        sd.placements = sd.placements.slice(r, pc - (members.length - 1 - r));
+      }
+      nextGroup++;
+    }
+  }
+
+  const currentSol = new Array(n).fill(0n);
+
+  const solve = (remaining, occupied, req, domains, placedPrisms, placedPrismCount, remPrismArea, prismVerified) => {
+    if (solutions.length >= requestedMax) return;
+
+    if (!prismVerified && placedPrismCount === totalPrisms) {
+      const comp = floodFill(placedPrisms, firstBitIndex(placedPrisms), neighborLookup);
+      if (comp !== placedPrisms) return;
+      prismVerified = true;
+    }
+
+    if (remaining.length === 0) {
+      solutions.push(currentSol.slice());
+      return;
+    }
+
+    const rawEmpty = fullMask & ~occupied;
+    if (countBits(rawEmpty) < req) return;
+
+    let bestIdx = -1, minDomain = Infinity, minShapeSize = Infinity, cover1 = 0n;
+    for (let i = 0; i < remaining.length; i++) {
+      const sIdx = remaining[i];
+      const d = domains[sIdx];
+      const dLen = d.length;
+      if (dLen === 0) return;
+      if (dLen < minDomain) { minDomain = dLen; bestIdx = i; }
+      const sz = shapeData[sIdx].size;
+      if (sz < minShapeSize) minShapeSize = sz;
+      for (let k = 0; k < dLen; k++) cover1 |= d[k].mask;
+    }
+
+    const usable = rawEmpty & cover1;
+    const avail = countBits(usable);
+    if (avail < req) return;
+    occupied |= (rawEmpty & ~cover1);
+
+    if (!prismVerified && placedPrismCount > 0) {
+      const region = placedPrisms | usable;
+      const reach = floodFill(region, firstBitIndex(placedPrisms), neighborLookup);
+      if ((reach & placedPrisms) !== placedPrisms) return;
+      if (countBits(reach & usable) < remPrismArea) return;
+    }
+
+    const slack = avail - req;
+    if (minShapeSize > 1) {
+      let wasted = 0, unvisited = usable;
+      while (unvisited > 0n) {
+        const startBit = firstBitIndex(unvisited);
+        const island = floodFill(usable, startBit, neighborLookup);
+        const sz = countBits(island);
+        if (sz < minShapeSize) {
+          wasted += sz;
+          if (wasted > slack) return;
+        }
+        unvisited ^= island;
+      }
+    }
+
+    const shapeId = remaining[bestIdx];
+    const sd = shapeData[shapeId];
+    const nextRemaining = remaining.slice();
+    nextRemaining.splice(bestIdx, 1);
+    const candidates = domains[shapeId];
+
+    for (let i = 0; i < candidates.length; i++) {
+      const p = candidates[i];
+      const newOccupied = occupied | p.mask;
+      const newDomains = new Array(n);
+      let possible = true;
+
+      for (let r = 0; r < nextRemaining.length; r++) {
+        const j = nextRemaining[r];
+        const d = domains[j];
+        const mustTouch = sd.peers.has(j);
+        const sameGrp = sd.symGroup !== -1 && shapeData[j].symGroup === sd.symGroup;
+        const symCmp = sameGrp ? (shapeData[j].symRank > sd.symRank ? 1 : -1) : 0;
+
+        const filtered = [];
+        for (let k = 0; k < d.length; k++) {
+          const cand = d[k];
+          if ((cand.mask & newOccupied) !== 0n) continue;
+          if (mustTouch && (cand.mask & p.adj) === 0n) continue;
+          if (symCmp > 0 && cand.pid <= p.pid) continue;
+          if (symCmp < 0 && cand.pid >= p.pid) continue;
+          filtered.push(cand);
+        }
+        if (filtered.length === 0) { possible = false; break; }
+        newDomains[j] = filtered;
+      }
+
+      if (possible) {
+        currentSol[shapeId] = p.mask;
+        const nextPP = sd.prism ? (placedPrisms | p.mask) : placedPrisms;
+        const nextPPCnt = sd.prism ? (placedPrismCount + 1) : placedPrismCount;
+        const nextRemPArea = sd.prism ? (remPrismArea - sd.size) : remPrismArea;
+        solve(nextRemaining, newOccupied, req - sd.size, newDomains, nextPP, nextPPCnt, nextRemPArea, prismVerified);
+        currentSol[shapeId] = 0n;
+        if (solutions.length >= requestedMax) return;
+      }
+    }
+  };
+
+  solve(
+    Array.from({ length: n }, (_, i) => i),
+    0n,
+    totalReq,
+    shapeData.map(s => s.placements),
+    0n,
+    0,
+    totalPrismArea,
+    totalPrisms <= 1
+  );
+  return solutions.map(sol => sol.map(maskToCellArray));
+}
+
+onmessage = async function(e) {
+  const msg = e.data;
+
+  if (msg.type === 'init_wasm') {
+    if (!cachedExports && msg.wasmModule) {
+      try {
+        const inst = await WebAssembly.instantiate(msg.wasmModule);
+        cachedExports = inst.exports || inst;
+      } catch (err) {
+        console.warn('Worker WASM init error:', err);
+      }
+    }
+    return;
+  }
+
+  if (msg.type === 'prepare') {
+    try {
+      if (!cachedExports && msg.wasmModule) {
+        const inst = await WebAssembly.instantiate(msg.wasmModule);
+        cachedExports = inst.exports || inst;
+      }
+      if (!cachedExports || !cachedExports.prepare_solver) {
+        postMessage({ type: 'prepared', solveId: msg.solveId, taskCount: -1 });
+        return;
+      }
+      const ptr = cachedExports.ensure_buffer
+        ? cachedExports.ensure_buffer(msg.packedInput.length)
+        : cachedExports.get_buffer_ptr();
+      const buf = new Uint8Array(cachedExports.memory.buffer, ptr, msg.packedInput.length);
+      buf.set(msg.packedInput, 0);
+
+      const taskCount = cachedExports.prepare_solver(
+        msg.W,
+        msg.H,
+        msg.shapeCount,
+        msg.disableRotation ? 1 : 0,
+        msg.minTasks
+      );
+      postMessage({ type: 'prepared', solveId: msg.solveId, taskCount });
+    } catch (err) {
+      console.warn('WASM prepare error:', err);
+      postMessage({ type: 'prepared', solveId: msg.solveId, taskCount: -1 });
+    }
+    return;
+  }
+
+  if (msg.type === 'run_tasks') {
+    try {
+      const ret = cachedExports.run_task_range(msg.start, msg.end, msg.maxSols);
+      if (ret < 0) {
+        postMessage({ type: 'task_result', solveId: msg.solveId, error: true, count: msg.end - msg.start, solutions: [], nodes: 0 });
+        return;
+      }
+      const solutions = ret > 0 ? readSolutionsFromWasm(cachedExports, msg.shapeCount) : [];
+      const nodes = cachedExports.get_last_nodes ? cachedExports.get_last_nodes() : 0;
+      postMessage({
+        type: 'task_result',
+        solveId: msg.solveId,
+        count: msg.end - msg.start,
+        solutions,
+        nodes
+      });
+    } catch (err) {
+      console.warn('WASM task error:', err);
+      postMessage({ type: 'task_result', solveId: msg.solveId, error: true, count: msg.end - msg.start, solutions: [], nodes: 0 });
+    }
+    return;
+  }
+
+  if (msg.type === 'run_portfolio') {
+    try {
+      const ret = cachedExports.run_portfolio_slice(
+        msg.seedLo >>> 0,
+        msg.seedHi >>> 0,
+        msg.restartIdx >>> 0,
+        msg.baseBudget >>> 0,
+        msg.sliceLimit >>> 0,
+        msg.maxSols
+      );
+      if (ret < 0) {
+        postMessage({ type: 'portfolio_result', solveId: msg.solveId, error: true, solutions: [], nodes: 0, exhausted: false });
+        return;
+      }
+      const solutions = ret > 0 ? readSolutionsFromWasm(cachedExports, msg.shapeCount) : [];
+      const nodes = cachedExports.get_last_nodes ? cachedExports.get_last_nodes() : 0;
+      const exhausted = cachedExports.get_portfolio_exhausted ? (cachedExports.get_portfolio_exhausted() === 1) : false;
+      const nextRestartIdx = cachedExports.get_portfolio_restart_idx ? cachedExports.get_portfolio_restart_idx() : (msg.restartIdx + 1);
+      const nextSeedLo = cachedExports.get_rng_lo ? cachedExports.get_rng_lo() : ((msg.seedLo + 1) >>> 0);
+      const nextSeedHi = cachedExports.get_rng_hi ? cachedExports.get_rng_hi() : msg.seedHi;
+      postMessage({
+        type: 'portfolio_result',
+        solveId: msg.solveId,
+        solutions,
+        nodes,
+        exhausted,
+        nextRestartIdx,
+        nextSeedLo,
+        nextSeedHi
+      });
+    } catch (err) {
+      console.warn('WASM portfolio error:', err);
+      postMessage({ type: 'portfolio_result', solveId: msg.solveId, error: true, solutions: [], nodes: 0, exhausted: false });
+    }
+    return;
+  }
+
+  if (msg.type === 'solve_legacy') {
+    const solutions = solveLegacyJS(msg);
+    postMessage({ type: 'legacy_solutions', solveId: msg.solveId, solutions });
+  }
 };
 `;
 
+const workerBlobUrl = URL.createObjectURL(new Blob([workerScript], { type: 'application/javascript' }));
+
+const MAX_THREADS = Math.max(1, Math.min(navigator.hardwareConcurrency || 4, 12));
+
 let wasmModule = null;
+let onWasmReady = null;
 async function fetchWasm() {
     try {
         const response = await fetch('engine.wasm');
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const bytes = await response.arrayBuffer();
         wasmModule = await WebAssembly.compile(bytes);
-        console.log('WASM solver module compiled ✓');
+        console.log(`WASM solver module compiled ✓ (${MAX_THREADS} threads available)`);
+        if (onWasmReady) onWasmReady();
     } catch (e) {
         console.log('WASM solver unavailable, will fallback to JS worker:', e.message);
     }
 }
 fetchWasm();
+
+const THEMES = ['dark', 'darksand', 'pastel', 'light', 'github'];
 
 const COLORS = [
   "#e6194b","#3cb44b","#0082c8","#f58231","#911eb4","#46f0f0",
@@ -819,10 +1015,10 @@ function normalizeForExport(cells) {
         norm.push([nx, ny]);
         if (ny < newMinY) newMinY = ny;
     });
-    if (newMinY < 0) { norm.forEach(c => c[1] -= newMinY); } else if (newMinY > 0) { norm.forEach(c => c[1] -= newMinY); }
+    if (newMinY !== 0) { norm.forEach(c => c[1] -= newMinY); }
     return norm;
 }
-	
+    
 function generateCSharp(cells, autoConnect) {
     const norm = normalizeForExport(cells);
     const map = new Map();
@@ -843,9 +1039,9 @@ function generateCSharp(cells, autoConnect) {
         w = Math.max(w, x); 
         h = Math.max(h, y); 
     });
-      w = Math.max(3, w + 1); 
-	  h = Math.max(3, h + 1);
-       norm.sort((a,b) => a[0] - b[0] || a[1] - b[1]);
+    w = Math.max(3, w + 1); 
+    h = Math.max(3, h + 1);
+    norm.sort((a,b) => a[0] - b[0] || a[1] - b[1]);
     let sb = `private static void ApplyCustomPattern(Upgrade upgrade)\n`;
     sb += `{\n`;
     sb += `    if (upgrade == null) return;\n\n`;
@@ -913,19 +1109,6 @@ function rotate_cells_about_pivot_oddq(cells, times) {
   return Array.from(out, fromKey).sort(cmpCoord);
 }
 
-function offsetsFromPivotAxial(cells) {
-  const pivot = get_pivot(cells);
-  const [pq, pr] = oddq_to_axial(pivot);
-  const offs = [];
-  for (const c of cells) {
-    const [q, r] = oddq_to_axial(c);
-    offs.push([q - pq, r - pr]);
-  }
-  offs.sort((a,b) => a[0] - b[0] || a[1] - b[1]);
-  return offs;
-}
-function offsetsKey(offs) { return offs.map(([dq,dr]) => dq + "," + dr).join(";"); }
-
 function drawHex(ctx, cx, cy, r, fill, stroke, alpha=1) {
   const strokeColor = getComputedStyle(document.documentElement).getPropertyValue('--stroke').trim();
   ctx.save();
@@ -965,8 +1148,8 @@ class HexBoard {
   }
 
   setSize(width, height) {
-    this.width = Math.max(1, Math.min(50, Number(width) || 1));
-    this.height = Math.max(1, Math.min(50, Number(height) || 1));
+    this.width = Math.max(1, Math.min(64, Number(width) || 1));
+    this.height = Math.max(1, Math.min(64, Number(height) || 1));
     this.cells = [];
     for (let y=0;y<this.height;y++) for (let x=0;x<this.width;x++) this.cells.push([x,y]);
     this.clear_all();
@@ -1139,12 +1322,23 @@ class Shape {
 class App {
   constructor() {
     this.canvas = document.getElementById('board');
+    this.boardWrap = document.getElementById('boardWrap');
     this.board = new HexBoard(7, 6, this.canvas);
     this.needsDraw = false;
+    this.zoom = 1;
+    this.minZoom = 0.08;
+    this.maxZoom = 3.0;
 
-    this.solveWorker = null;
+    this.workerPool = [];
+    this.legacyWorker = null;
     this.solveTimer = null;
     this.solveStartTime = 0;
+    this.currentSolveId = 0;
+    this.isSolving = false;
+    this.activeSolve = null;
+
+    // Pre-warm worker pool once WASM finishes compiling
+    onWasmReady = () => this.ensureWorkerPool();
 
     document.getElementById('btnAdd').addEventListener('click', () => this.add_shape());
     document.getElementById('btnSolve').addEventListener('click', () => this.find_placement());
@@ -1173,8 +1367,15 @@ class App {
       this.inpH.addEventListener(evt, debouncedApply);
     });
 
+    document.getElementById('btnZoomIn').addEventListener('click', () => this.applyZoom(this.zoom * 1.25));
+    document.getElementById('btnZoomOut').addEventListener('click', () => this.applyZoom(this.zoom / 1.25));
+    document.getElementById('btnZoomReset').addEventListener('click', () => this.fitZoom());
+
     let isDragging = false;
     let dragFillMode = true;
+    let isPanning = false;
+    let panStartX = 0, panStartY = 0, panScrollL = 0, panScrollT = 0;
+    let pinchDist = 0, pinchStartZoom = 1;
 
     const getMousePos = (ev) => {
       const rect = this.canvas.getBoundingClientRect();
@@ -1202,25 +1403,91 @@ class App {
       if (this.board.set_cell(x, y, dragFillMode)) this.requestRedraw();
     };
 
-    this.canvas.addEventListener('mousedown', handleStart);
-    this.canvas.addEventListener('mousemove', handleMove);
-    this.canvas.addEventListener('touchstart', (ev) => {
-        if (handleStart(ev)) if (ev.cancelable) ev.preventDefault();
-    }, { passive: false });
-    this.canvas.addEventListener('touchmove', (ev) => {
-        if (isDragging) { handleMove(ev); if (ev.cancelable) ev.preventDefault(); }
+    // Grid-only wheel zoom anchored to cursor
+    this.boardWrap.addEventListener('wheel', (ev) => {
+      ev.preventDefault();
+      const factor = ev.deltaY < 0 ? 1.12 : (1 / 1.12);
+      this.applyZoom(this.zoom * factor, ev.clientX, ev.clientY);
     }, { passive: false });
 
-    window.addEventListener('mouseup', () => { isDragging = false; });
-    window.addEventListener('touchend', () => { isDragging = false; });
+    // Middle-click or Shift+left-drag to pan the zoomed grid
+    this.boardWrap.addEventListener('mousedown', (ev) => {
+      if (ev.button === 1 || (ev.button === 0 && ev.shiftKey)) {
+        ev.preventDefault();
+        isPanning = true;
+        panStartX = ev.clientX;
+        panStartY = ev.clientY;
+        panScrollL = this.boardWrap.scrollLeft;
+        panScrollT = this.boardWrap.scrollTop;
+        this.boardWrap.classList.add('panning');
+      }
+    });
+
+    this.canvas.addEventListener('mousedown', (ev) => {
+      if (ev.button !== 0 || ev.shiftKey) return;
+      handleStart(ev);
+    });
+    window.addEventListener('mousemove', (ev) => {
+      if (isPanning) {
+        this.boardWrap.scrollLeft = panScrollL - (ev.clientX - panStartX);
+        this.boardWrap.scrollTop = panScrollT - (ev.clientY - panStartY);
+        return;
+      }
+      handleMove(ev);
+    });
+
+    const getTouchDist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+    this.boardWrap.addEventListener('touchstart', (ev) => {
+      if (ev.touches.length === 2) {
+        isDragging = false;
+        pinchDist = getTouchDist(ev.touches[0], ev.touches[1]);
+        pinchStartZoom = this.zoom;
+        if (ev.cancelable) ev.preventDefault();
+      } else if (ev.touches.length === 1 && ev.target === this.canvas) {
+        if (handleStart(ev) && ev.cancelable) ev.preventDefault();
+      }
+    }, { passive: false });
+
+    this.boardWrap.addEventListener('touchmove', (ev) => {
+      if (ev.touches.length === 2 && pinchDist > 0) {
+        const d = getTouchDist(ev.touches[0], ev.touches[1]);
+        const midX = (ev.touches[0].clientX + ev.touches[1].clientX) / 2;
+        const midY = (ev.touches[0].clientY + ev.touches[1].clientY) / 2;
+        this.applyZoom(pinchStartZoom * (d / pinchDist), midX, midY);
+        if (ev.cancelable) ev.preventDefault();
+      } else if (isDragging && ev.touches.length === 1) {
+        handleMove(ev);
+        if (ev.cancelable) ev.preventDefault();
+      }
+    }, { passive: false });
+
+    window.addEventListener('mouseup', () => {
+      isDragging = false;
+      if (isPanning) {
+        isPanning = false;
+        this.boardWrap.classList.remove('panning');
+      }
+    });
+    window.addEventListener('touchend', (ev) => {
+      if (ev.touches.length < 2) pinchDist = 0;
+      if (ev.touches.length === 0) isDragging = false;
+    });
 
     window.addEventListener('keydown', (e) => {
+      const t = e.target;
+      if (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA') return;
       if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
-        const t = e.target;
-        if (t.tagName === 'INPUT') return;
-        
         e.preventDefault(); 
         this.add_shape();
+      } else if (e.key === '+' || e.key === '=') {
+        e.preventDefault();
+        this.applyZoom(this.zoom * 1.25);
+      } else if (e.key === '-') {
+        e.preventDefault();
+        this.applyZoom(this.zoom / 1.25);
+      } else if (e.key === '0') {
+        e.preventDefault();
+        this.fitZoom();
       }
     });
 
@@ -1231,7 +1498,7 @@ class App {
     this.decodeHelpers = null;
 
     const savedTheme = localStorage.getItem('theme');
-    if (savedTheme === 'light') this.setTheme('light'); else this.setTheme('dark');
+    this.setTheme(THEMES.includes(savedTheme) ? savedTheme : 'dark');
 
     const loop = () => {
         if (this.needsDraw) { this.board.draw(); this.needsDraw = false; }
@@ -1239,17 +1506,94 @@ class App {
     };
     loop();
     this.requestRedraw();
+    requestAnimationFrame(() => this.fitZoom());
+  }
+
+  applyZoom(newZoom, clientX = null, clientY = null) {
+    const clamped = Math.max(this.minZoom, Math.min(this.maxZoom, newZoom));
+    const wrap = this.boardWrap;
+    let anchor = null;
+
+    if (clientX !== null && clientY !== null) {
+      const wRect = wrap.getBoundingClientRect();
+      const cRect = this.canvas.getBoundingClientRect();
+      if (cRect.width > 0 && cRect.height > 0) {
+        anchor = {
+          relX: (clientX - cRect.left) / cRect.width,
+          relY: (clientY - cRect.top) / cRect.height,
+          viewX: clientX - wRect.left,
+          viewY: clientY - wRect.top,
+          wLeft: wRect.left,
+          wTop: wRect.top
+        };
+      }
+    }
+
+    this.zoom = clamped;
+    this.canvas.style.width = `${Math.max(1, Math.round(this.canvas.width * this.zoom))}px`;
+    this.canvas.style.height = `${Math.max(1, Math.round(this.canvas.height * this.zoom))}px`;
+
+    const lbl = document.getElementById('zoomLabel');
+    if (lbl) lbl.textContent = `${Math.round(this.zoom * 100)}%`;
+
+    if (anchor) {
+      const nRect = this.canvas.getBoundingClientRect();
+      wrap.scrollLeft += (nRect.left + anchor.relX * nRect.width) - (anchor.wLeft + anchor.viewX);
+      wrap.scrollTop += (nRect.top + anchor.relY * nRect.height) - (anchor.wTop + anchor.viewY);
+    }
+  }
+
+  fitZoom() {
+    const availW = Math.max(120, this.boardWrap.clientWidth - 40);
+    const availH = Math.max(120, this.boardWrap.clientHeight - 40);
+    const fit = Math.min(1, availW / this.canvas.width, availH / this.canvas.height);
+    this.applyZoom(fit);
+    this.boardWrap.scrollLeft = 0;
+    this.boardWrap.scrollTop = 0;
+  }
+
+  createPoolSlot(idx) {
+    const worker = new Worker(workerBlobUrl);
+    const slot = { idx, worker, busy: false, hasWasm: false };
+    worker.onmessage = (e) => this.handlePoolMessage(slot, e.data);
+    if (wasmModule) {
+      worker.postMessage({ type: 'init_wasm', wasmModule });
+      slot.hasWasm = true;
+    }
+    return slot;
+  }
+
+  ensureWorkerPool() {
+    while (this.workerPool.length < MAX_THREADS) {
+      this.workerPool.push(this.createPoolSlot(this.workerPool.length));
+    }
+    if (wasmModule) {
+      for (const slot of this.workerPool) {
+        if (!slot.hasWasm && !slot.busy) {
+          slot.worker.postMessage({ type: 'init_wasm', wasmModule });
+          slot.hasWasm = true;
+        }
+      }
+    }
+  }
+
+  stopBusyPoolWorkers() {
+    for (let i = 0; i < this.workerPool.length; i++) {
+      const slot = this.workerPool[i];
+      if (slot.busy) {
+        slot.worker.terminate();
+        this.workerPool[i] = this.createPoolSlot(i);
+      }
+    }
   }
 
   requestRedraw() { this.needsDraw = true; }
 
-toggleTheme() {
-    const themes = ['dark', 'darksand', 'pastel', 'light', 'github'];
+  toggleTheme() {
     let current = document.documentElement.getAttribute('data-theme');
-    if (!themes.includes(current)) current = 'dark';
-
-    const nextIndex = (themes.indexOf(current) + 1) % themes.length;
-    this.setTheme(themes[nextIndex]);
+    if (!THEMES.includes(current)) current = 'dark';
+    const nextIndex = (THEMES.indexOf(current) + 1) % THEMES.length;
+    this.setTheme(THEMES[nextIndex]);
   }
 
   setTheme(themeName) {
@@ -1257,7 +1601,6 @@ toggleTheme() {
     localStorage.setItem('theme', themeName);
     const themeIcon = document.querySelector('#btnTheme .material-symbols-outlined');
     if (themeIcon) {
-
         if (themeName === 'dark') themeIcon.textContent = 'landscape';
         else if (themeName === 'darksand') themeIcon.textContent = 'palette';
         else if (themeName === 'pastel') themeIcon.textContent = 'light_mode';
@@ -1271,13 +1614,14 @@ toggleTheme() {
   
   applySize() {
     this.cancel_solve();
-    const W = Math.max(1, Math.min(50, Number(this.inpW.value) || 1));
-    const H = Math.max(1, Math.min(50, Number(this.inpH.value) || 1));
+    const W = Math.max(1, Math.min(64, Number(this.inpW.value) || 1));
+    const H = Math.max(1, Math.min(64, Number(this.inpH.value) || 1));
     this.inpW.value = String(W);
     this.inpH.value = String(H);
     this.board.hideMessage();
     this.solutionMasks = []; this.solutionIndex = 0; this.decodeHelpers = null; this.updateSolutionControls();
     this.board.setSize(W, H);
+    this.fitZoom();
     this.requestRedraw();
   }
 
@@ -1298,6 +1642,11 @@ toggleTheme() {
     this.cancel_solve();
     if (index >= 0 && index < this.shapes.length) {
       this.shapes.splice(index, 1);
+      for (const s of this.shapes) {
+        if (s.adjacentTo === index) s.adjacentTo = null;
+        else if (Number.isInteger(s.adjacentTo) && s.adjacentTo > index) s.adjacentTo--;
+      }
+      this.solutionMasks = []; this.solutionIndex = 0; this.decodeHelpers = null; this.updateSolutionControls();
       this.update_shape_list();
     }
   }
@@ -1307,6 +1656,7 @@ toggleTheme() {
     if (this.shapes.length === 0) return;
     this.shapes = [];
     this.board.clear_all();
+    this.solutionMasks = []; this.solutionIndex = 0; this.decodeHelpers = null; this.updateSolutionControls();
     this.update_shape_list();
     this.requestRedraw();
   }
@@ -1438,7 +1788,7 @@ toggleTheme() {
     prev.disabled = !(total > 1 && this.solutionIndex > 0);
     next.disabled = !(total > 1 && this.solutionIndex < total - 1);
     
-    if (!this.solveWorker) {
+    if (!this.isSolving) {
         info.textContent = `${total ? this.solutionIndex + 1 : 0} / ${total}`;
     }
   }
@@ -1447,19 +1797,16 @@ toggleTheme() {
 
   applySolutionByIndex(idx) {
     if (!this.decodeHelpers) return;
-    const { powIndex, indexToCoord, order } = this.decodeHelpers;
-    const chosen_masks = this.solutionMasks[idx];
+    const { indexToCoord, order } = this.decodeHelpers;
+    const chosen_shapes = this.solutionMasks[idx];
     const placement_map = new Map();
-    for (let depth = 0; depth < chosen_masks.length; depth++) {
+    for (let depth = 0; depth < chosen_shapes.length; depth++) {
       const shapeIdx = order[depth];
       const color = this.shapes[shapeIdx].color;
-      let m = chosen_masks[depth];
-      while (m) {
-        const lsb = m & (-m);
-        const bit = powIndex.get(lsb.toString());
-        const [x,y] = indexToCoord[bit];
+      const cells = chosen_shapes[depth];
+      for (let k = 0; k < cells.length; k++) {
+        const [x, y] = indexToCoord[cells[k]];
         placement_map.set(`${x},${y}`, color);
-        m ^= lsb;
       }
     }
     this.board.filled = placement_map;
@@ -1486,10 +1833,211 @@ toggleTheme() {
     return masks;
   }
 
+  packShapesForWasm(shapes) {
+    let totalBytes = 0;
+    for (const s of shapes) totalBytes += 5 + s.cells.length * 2;
+    const out = new Uint8Array(totalBytes);
+    let offset = 0;
+    for (let i = 0; i < shapes.length; i++) {
+      const s = shapes[i];
+      out[offset++] = s.prism ? 1 : 0;
+      const adjTo = (Number.isInteger(s.adjacentTo) && s.adjacentTo >= 0 && s.adjacentTo < shapes.length && s.adjacentTo !== i) ? s.adjacentTo : -1;
+      const adjU16 = adjTo & 0xFFFF;
+      out[offset++] = adjU16 & 0xFF;
+      out[offset++] = (adjU16 >> 8) & 0xFF;
+      out[offset++] = s.noEdge ? 1 : 0;
+      out[offset++] = s.cells.length;
+      for (const [col, row] of s.cells) {
+        out[offset++] = col;
+        out[offset++] = row;
+      }
+    }
+    return out;
+  }
+
+  solutionSignature(sol) {
+    const parts = new Array(sol.length);
+    for (let i = 0; i < sol.length; i++) {
+      parts[i] = Array.from(sol[i]).sort((a, b) => a - b).join(',');
+    }
+    parts.sort();
+    return parts.join('|');
+  }
+
+  addUniqueSolutions(st, newSols) {
+    for (const sol of newSols) {
+      if (st.collected.length >= st.requestedMax) break;
+      const key = this.solutionSignature(sol);
+      if (!st.seenKeys.has(key)) {
+        st.seenKeys.add(key);
+        st.collected.push(sol);
+      }
+    }
+  }
+
+  dispatchDeterministicChunk(slot) {
+    const st = this.activeSolve;
+    if (!st || !this.isSolving) { slot.busy = false; return; }
+    if (st.collected.length >= st.requestedMax || st.nextTask >= st.totalTasks) {
+      slot.busy = false;
+      return;
+    }
+
+    const remaining = st.totalTasks - st.nextTask;
+    const chunk = Math.max(1, Math.min(8, Math.ceil(remaining / (st.detCount * 4))));
+    const start = st.nextTask;
+    const end = Math.min(st.totalTasks, start + chunk);
+    st.nextTask = end;
+
+    slot.busy = true;
+    slot.worker.postMessage({
+      type: 'run_tasks',
+      solveId: st.solveId,
+      start,
+      end,
+      maxSols: st.requestedMax - st.collected.length,
+      shapeCount: st.n
+    });
+  }
+
+  dispatchPortfolioSlice(slot) {
+    const st = this.activeSolve;
+    if (!st || !this.isSolving || st.collected.length >= st.requestedMax) {
+      slot.busy = false;
+      return;
+    }
+    slot.busy = true;
+    slot.worker.postMessage({
+      type: 'run_portfolio',
+      solveId: st.solveId,
+      seedLo: slot.seedLo,
+      seedHi: slot.seedHi,
+      restartIdx: slot.restartIdx,
+      baseBudget: Math.max(1500, st.n * 40),
+      sliceLimit: Math.max(60000, st.n * 400),
+      maxSols: Math.max(1, st.requestedMax - st.collected.length),
+      shapeCount: st.n
+    });
+  }
+
+  handlePoolMessage(slot, msg) {
+    const st = this.activeSolve;
+    if (!this.isSolving || !st || msg.solveId !== st.solveId) {
+      slot.busy = false;
+      return;
+    }
+
+    if (msg.type === 'prepared') {
+      slot.busy = false;
+
+      if (msg.taskCount < 0) {
+        this.stopBusyPoolWorkers();
+        this.startLegacyFallback(st);
+        return;
+      }
+
+      if (st.totalTasks === null) {
+        st.totalTasks = msg.taskCount;
+        if (st.totalTasks === 0) {
+          this.stopBusyPoolWorkers();
+          this.finish_solve([], st.n, st.W, st.totalCells, `DLX ${st.numThreads}T`, 0);
+          return;
+        }
+      }
+
+      // First `detCount` workers run deterministic work-stealing; remaining run Luby restart portfolio.
+      if (slot.idx < st.detCount) {
+        this.dispatchDeterministicChunk(slot);
+      } else {
+        slot.restartIdx = 1 + (slot.idx - st.detCount);
+        slot.seedLo = ((Date.now() ^ ((slot.idx + 1) * 0x9E3779B1)) >>> 0) || 1;
+        slot.seedHi = (((slot.idx + 1) * 0x85EBCA6B) >>> 0) || 1;
+        this.dispatchPortfolioSlice(slot);
+      }
+      return;
+    }
+
+    if (msg.type === 'task_result') {
+      slot.busy = false;
+      if (msg.error) {
+        this.stopBusyPoolWorkers();
+        this.startLegacyFallback(st);
+        return;
+      }
+
+      st.completedTasks += msg.count;
+      st.totalNodes += (msg.nodes || 0);
+      this.addUniqueSolutions(st, msg.solutions);
+
+      if (st.collected.length >= st.requestedMax || st.completedTasks >= st.totalTasks) {
+        this.stopBusyPoolWorkers();
+        this.finish_solve(st.collected, st.n, st.W, st.totalCells, `DLX ${st.numThreads}T`, st.totalNodes);
+        return;
+      }
+
+      this.dispatchDeterministicChunk(slot);
+      return;
+    }
+
+    if (msg.type === 'portfolio_result') {
+      slot.busy = false;
+      if (msg.error) return;
+
+      st.totalNodes += (msg.nodes || 0);
+      this.addUniqueSolutions(st, msg.solutions);
+
+      if (st.collected.length >= st.requestedMax || msg.exhausted) {
+        this.stopBusyPoolWorkers();
+        this.finish_solve(st.collected, st.n, st.W, st.totalCells, `DLX ${st.numThreads}T`, st.totalNodes);
+        return;
+      }
+
+      slot.restartIdx = msg.nextRestartIdx;
+      slot.seedLo = msg.nextSeedLo;
+      slot.seedHi = msg.nextSeedHi;
+      this.dispatchPortfolioSlice(slot);
+    }
+  }
+
+  startLegacyFallback(st) {
+    if (this.legacyWorker) {
+      this.legacyWorker.terminate();
+      this.legacyWorker = null;
+    }
+    st.modeLabel = 'JS';
+    const worker = new Worker(workerBlobUrl);
+    this.legacyWorker = worker;
+    worker.onmessage = (e) => {
+      const msg = e.data;
+      if (!this.isSolving || !this.activeSolve || msg.solveId !== this.activeSolve.solveId) return;
+      if (msg.type === 'legacy_solutions') {
+        this.finish_solve(msg.solutions, st.n, st.W, st.totalCells, 'JS', null);
+      }
+    };
+    worker.postMessage({
+      type: 'solve_legacy',
+      solveId: st.solveId,
+      shapes: st.shapesPayload,
+      disableRotation: st.disableRotation,
+      W: st.W,
+      H: st.H,
+      totalCells: st.totalCells,
+      neighborLookup: this.buildNeighborMasks(st.W, st.H),
+      requestedMax: st.requestedMax,
+      n: st.n
+    });
+  }
+
   cancel_solve() {
-      if (this.solveWorker) {
-          this.solveWorker.terminate();
-          this.solveWorker = null;
+      this.currentSolveId++;
+      this.isSolving = false;
+      this.activeSolve = null;
+
+      this.stopBusyPoolWorkers();
+
+      if (this.legacyWorker) {
+          this.legacyWorker.terminate();
+          this.legacyWorker = null;
       }
       if (this.solveTimer) {
           clearInterval(this.solveTimer);
@@ -1505,10 +2053,14 @@ toggleTheme() {
       }
   }
 
-  finish_solve(solutions, n, W, totalCells) {
-      if (this.solveWorker) {
-          this.solveWorker.terminate();
-          this.solveWorker = null;
+  finish_solve(solutions, n, W, totalCells, modeLabel = '', totalNodes = null) {
+      this.currentSolveId++;
+      this.isSolving = false;
+      this.activeSolve = null;
+
+      if (this.legacyWorker) {
+          this.legacyWorker.terminate();
+          this.legacyWorker = null;
       }
       if (this.solveTimer) {
           clearInterval(this.solveTimer);
@@ -1521,24 +2073,27 @@ toggleTheme() {
       const durationStr = durationMs >= 1000 ? (durationMs/1000).toFixed(2) + 's' : Math.round(durationMs) + 'ms';
       this.solveStartTime = 0;
 
+      if (totalNodes !== null && durationMs > 0) {
+        const nps = Math.round((totalNodes / durationMs) * 1000);
+        console.log(`[Solver ${modeLabel}] ${solutions.length} sol(s) in ${durationMs.toFixed(2)}ms | ${totalNodes.toLocaleString()} nodes (${nps.toLocaleString()} nodes/s)`);
+      }
+
+      const tag = modeLabel ? `, ${modeLabel}` : '';
       if (solutions.length === 0) {
-        this.board.drawMessage(`No placement available (${durationStr})`);
+        this.board.drawMessage(`No placement available (${durationStr}${tag})`);
         this.requestRedraw();
-        document.getElementById('solInfo').textContent = `0 / 0 (${durationStr})`;
+        document.getElementById('solInfo').textContent = `0 / 0 (${durationStr}${tag})`;
       } else {
         const indexToCoord = [];
         for (let i = 0; i < totalCells; i++) indexToCoord.push([i % W, Math.floor(i / W)]);
-        const powIndex = new Map();
-        for (let i = 0; i < totalCells; i++) powIndex.set((1n << BigInt(i)).toString(), i);
 
         this.solutionMasks = solutions;
         this.decodeHelpers = {
-          powIndex,
           indexToCoord,
           order: Array.from({ length: n }, (_, i) => i),
         };
         this.applySolutionByIndex(0);
-        document.getElementById('solInfo').textContent = `1 / ${solutions.length} (${durationStr})`;
+        document.getElementById('solInfo').textContent = `1 / ${solutions.length} (${durationStr}${tag})`;
       }
   }
 
@@ -1554,52 +2109,90 @@ toggleTheme() {
     this.decodeHelpers = null;
     this.updateSolutionControls();
 
-    document.getElementById('btnSolve').style.display = 'none';
-    document.getElementById('btnCancel').style.display = 'inline-flex';
-    
-    this.solveStartTime = performance.now();
-    document.getElementById('solInfo').textContent = `Solving... 0.0s`;
-    
-    this.solveTimer = setInterval(() => {
-        const diff = (performance.now() - this.solveStartTime) / 1000;
-        document.getElementById('solInfo').textContent = `Solving... ${diff.toFixed(1)}s`;
-    }, 100);
-
     const W = this.board.width, H = this.board.height;
     const totalCells = W * H;
     const n = this.shapes.length;
     const requestedMax = Math.max(1, Math.min(200, Number(document.getElementById('maxSol').value) || 5));
     const disableRotation = document.getElementById('disableRotation')?.checked ?? false;
     const useLegacy = document.getElementById('chkLegacy')?.checked ?? false;
+    const maxCellsInShape = this.shapes.reduce((mx, s) => Math.max(mx, s.cells.length), 0);
 
-    const neighborLookup = this.buildNeighborMasks(W, H);
+    const canUseWasm = !!wasmModule
+      && !useLegacy
+      && totalCells <= 4096
+      && n <= 4096
+      && maxCellsInShape > 0
+      && maxCellsInShape <= 32
+      && requestedMax <= 200;
 
-    const blob = new Blob([workerScript], { type: 'application/javascript' });
-    this.solveWorker = new Worker(URL.createObjectURL(blob));
-    
-    this.solveWorker.postMessage({
-        type: 'solve',
-        useLegacy,
-        wasmModule,
-        shapes: this.shapes.map(s => ({
-            cells: s.cells,
-            prism: s.prism,
-            adjacentTo: s.adjacentTo,
-            noEdge: s.noEdge
-        })),
-        maxSols: requestedMax,
-        disableRotation,
-        W, H, totalCells,
-        neighborLookup,
-        requestedMax,
-        n
-    });
+    const threadCap = totalCells > 2500
+      ? Math.min(MAX_THREADS, 4)
+      : (totalCells > 1600 ? Math.min(MAX_THREADS, 6) : MAX_THREADS);
+    const numThreads = canUseWasm ? threadCap : 1;
+    const detCount = numThreads <= 1 ? 1 : Math.max(1, Math.floor(numThreads / 2));
+    const solveId = ++this.currentSolveId;
+    this.isSolving = true;
 
-    this.solveWorker.onmessage = (e) => {
-        if (e.data.type === 'solutions') {
-            this.finish_solve(e.data.solutions, n, W, totalCells);
-        }
+    const shapesPayload = this.shapes.map(s => ({
+      cells: s.cells,
+      prism: s.prism,
+      adjacentTo: s.adjacentTo,
+      noEdge: s.noEdge
+    }));
+
+    this.activeSolve = {
+      solveId,
+      W, H, totalCells, n,
+      requestedMax,
+      disableRotation,
+      shapesPayload,
+      numThreads,
+      detCount,
+      modeLabel: canUseWasm ? `DLX ${numThreads}T` : 'JS',
+      totalTasks: null,
+      nextTask: 0,
+      completedTasks: 0,
+      collected: [],
+      seenKeys: new Set(),
+      totalNodes: 0
     };
+
+    document.getElementById('btnSolve').style.display = 'none';
+    document.getElementById('btnCancel').style.display = 'inline-flex';
+    
+    this.solveStartTime = performance.now();
+    document.getElementById('solInfo').textContent = `Solving (${this.activeSolve.modeLabel})... 0.0s`;
+    
+    this.solveTimer = setInterval(() => {
+        if (!this.activeSolve) return;
+        const diff = (performance.now() - this.solveStartTime) / 1000;
+        document.getElementById('solInfo').textContent = `Solving (${this.activeSolve.modeLabel})... ${diff.toFixed(1)}s`;
+    }, 100);
+
+    if (!canUseWasm) {
+      this.startLegacyFallback(this.activeSolve);
+      return;
+    }
+
+    this.ensureWorkerPool();
+    const packedInput = this.packShapesForWasm(shapesPayload);
+    const minTasks = detCount * 16;
+
+    for (let i = 0; i < numThreads; i++) {
+      const slot = this.workerPool[i];
+      slot.busy = true;
+      slot.worker.postMessage({
+        type: 'prepare',
+        solveId,
+        wasmModule: slot.hasWasm ? null : wasmModule,
+        packedInput,
+        W, H,
+        shapeCount: n,
+        disableRotation,
+        minTasks
+      });
+      slot.hasWasm = true;
+    }
   }
 }
 const app = new App();
